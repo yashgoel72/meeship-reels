@@ -89,6 +89,8 @@ def make_frames(a, ids):
     pngs = {k: png(v) for k, v in refs.items()}
     os.makedirs(FRAMES_DIR, exist_ok=True)
     url = f"{ep}/openai/deployments/{dep}/images/edits?api-version={ver}"
+    os.makedirs(OUT, exist_ok=True); log = open(os.path.join(OUT, "generation-log.jsonl"), "a")
+    def note(rec): log.write(json.dumps({**rec, "t": time.time()}) + "\n"); log.flush()
     for fid in ids:
         main_ref, scene = FRAMES[fid]
         b = uuid.uuid4().hex; parts = []
@@ -103,9 +105,12 @@ def make_frames(a, ids):
         try:
             with urllib.request.urlopen(req, timeout=300) as r: data = json.load(r)
         except urllib.error.HTTPError as e:
-            print(f"{fid}: HTTP {e.code} {e.read()[:400]!r}"); continue
+            body = e.read()[:400]; print(f"{fid}: HTTP {e.code} {body!r}")
+            note({"id": fid, "kind": "frame", "ok": False, "quality": a.quality,
+                  "reason": "moderation_blocked" if b"moderation_blocked" in body else f"HTTP {e.code}"}); continue
         open(os.path.join(FRAMES_DIR, f"{fid}.png"), "wb").write(base64.b64decode(data["data"][0]["b64_json"]))
         print(f"{fid}: saved", flush=True)
+        note({"id": fid, "kind": "frame", "ok": True, "quality": a.quality})
 
 
 def veo_rest(a, prompt, img_bytes, secs):
