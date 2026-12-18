@@ -4,7 +4,7 @@ src_dir holds video/{f1,f2b,f3-v2,f4}.mp4, video/endcard.png, audio/{hero-music,
 import os, subprocess, sys
 SRC, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True); T = os.path.join(OUT, "tmp"); os.makedirs(T, exist_ok=True)
-FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+FONT = os.environ.get("REEL_FONT", "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf")
 W, H, FPS = 1080, 1920, 24
 V = lambda n: os.path.join(SRC, "video", n); A = lambda n: os.path.join(SRC, "audio", n)
 def run(args): subprocess.run(["ffmpeg", "-v", "error", "-y"] + args, check=True)
