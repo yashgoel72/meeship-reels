@@ -108,7 +108,52 @@ def make_frames(a, ids):
         print(f"{fid}: saved", flush=True)
 
 
+def veo_rest(a, prompt, img_bytes, secs):
+    """Vertex Veo via REST with an API key (GEMINI_API_KEY + --veo-project). Returns (mp4 bytes or None, reason)."""
+    key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY is not set")
+    base = (f"https://aiplatform.googleapis.com/v1/projects/{a.veo_project}/locations/{a.location}"
+            f"/publishers/google/models/{VEO_MODEL}")
+    hdr = {"x-goog-api-key": key, "Content-Type": "application/json"}
+    def call(url, body):
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=hdr)
+        with urllib.request.urlopen(req, timeout=300) as r: return json.load(r)
+    body = {"instances": [{"prompt": prompt, "image": {"bytesBase64Encoded": base64.b64encode(img_bytes).decode(),
+                                                       "mimeType": "image/png"}}],
+            "parameters": {"aspectRatio": "9:16", "durationSeconds": secs, "resolution": "1080p", "sampleCount": 1,
+                           "negativePrompt": NEGATIVE, "personGeneration": "allow_all", "generateAudio": True}}
+    try:
+        op = call(base + ":predictLongRunning", body)
+    except urllib.error.HTTPError as e:
+        return None, f"HTTP {e.code} {e.read()[:400]!r}"
+    while True:
+        time.sleep(10)
+        r = call(base + ":fetchPredictOperation", {"operationName": op["name"]})
+        if r.get("done"): break
+    if "error" in r: return None, r["error"]
+    vids = (r.get("response") or {}).get("videos") or []
+    if not vids or "bytesBase64Encoded" not in vids[0]:
+        return None, (r.get("response") or {}).get("raiMediaFilteredReasons") or r.get("response")
+    return base64.b64decode(vids[0]["bytesBase64Encoded"]), None
+
+
 def make_clips(a, shots):
+    if a.veo_project:
+        os.makedirs(OUT, exist_ok=True)
+        log = open(os.path.join(OUT, "generation-log.jsonl"), "a")
+        for sid, frame, secs, prompt in shots:
+            fp = os.path.join(FRAMES_DIR, frame)
+            if not os.path.exists(fp):
+                print(f"[{sid}] skipped: {frame} missing"); continue
+            print(f"[{sid}] {secs}s from {frame}", flush=True)
+            data, reason = veo_rest(a, prompt, open(fp, "rb").read(), secs)
+            if data is None:
+                print(f"[{sid}] no video: {reason}", flush=True)
+                log.write(json.dumps({"id": sid, "ok": False, "reason": str(reason), "t": time.time()}) + "\n"); log.flush()
+                continue
+            out = os.path.join(OUT, sid + ".mp4"); open(out, "wb").write(data)
+            print(f"[{sid}] saved {out}", flush=True)
+            log.write(json.dumps({"id": sid, "ok": True, "seconds": secs, "t": time.time()}) + "\n"); log.flush()
+        return
     from google.genai import types
     client = client_for("vertex", a.location)
     os.makedirs(OUT, exist_ok=True)
@@ -147,6 +192,8 @@ def main():
     ap.add_argument("--spread", default="books/finished-books-2026-11-13/aarav/moonlight-cupboard/pages/spread-01.jpg")
     ap.add_argument("--quality", default="medium", choices=["low", "medium", "high"])
     ap.add_argument("--location", default="us-central1")
+    ap.add_argument("--veo-project", default=os.environ.get("GCP_PROJECT"),
+                    help="Vertex project; with GEMINI_API_KEY uses the REST API-key route instead of GOOGLE_SA_JSON")
     ap.add_argument("--confirm-spend", type=float)
     a = ap.parse_args()
     fids = [f for f in FRAMES if not os.path.exists(os.path.join(FRAMES_DIR, f + ".png"))]
