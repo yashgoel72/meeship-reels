@@ -1,0 +1,7 @@
+{"id": "f1", "kind": "frame", "ok": true, "quality": "medium", "t": null, "note": "backfilled from the run log; exact time not recorded"}
+{"id": "f2", "kind": "frame", "ok": true, "quality": "medium", "t": null, "note": "backfilled from the run log; exact time not recorded"}
+{"id": "f3", "kind": "frame", "ok": false, "quality": "medium", "reason": "moderation_blocked (output stage)", "t": null, "note": "backfilled from the run log; exact time not recorded"}
+{"id": "f4", "kind": "frame", "ok": false, "quality": "medium", "reason": "moderation_blocked (output stage)", "t": null, "note": "backfilled from the run log; exact time not recorded"}
+{"id": "s1", "ok": true, "seconds": 4, "t": 1797587075.7973669}
+{"id": "s2", "ok": true, "seconds": 6, "t": 1797587169.0776477}
+{"id": "s3", "ok": true, "seconds": 6, "frame": "f3-from-s2-last-frame.png", "note": "Azure blocked f3; start frame is s2's last frame", "t": 1797587491.8968616}
