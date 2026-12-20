@@ -193,7 +193,7 @@ function rs(n){return '₹'+n}
 /* ---------- GAIN ---------- */
 {const r=win('gain','gain');const ws=lineById['gain'].words;
  headline(r,`KYA<br><span class="green">MILEGA?</span>`);
- const items=[['🛒','Customer ko kam price','#FF3D96',ws[0].t],['📈','Aapko zyada orders','#10B981',ws[4].t],['↩️','Return pe bhi kam shipping','#1E3A8A',ws[7].t]];
+ const items=[['🛒','Customer ko kam price','#FF3D96',ws[0].t],['🏷️','Competitor se sasta','#10B981',ws[5].t],['💰','Margin wahi','#1E3A8A',ws[12].t]];
  items.forEach(([ic,tx,c,tt],i)=>add(`<div class="card" style="width:900px;padding:30px 36px;display:flex;align-items:center;gap:28px;border-left:14px solid ${c}"><span style="font-size:70px">${ic}</span><span style="font-weight:800;font-size:48px">${tx}</span></div>`,'',`left:90px;top:${640+i*190}px`,r,(t)=>{const s=std(t,r);const p=back(lin(t,tt-.1,tt+.35));return `opacity:${Math.min(s.o,clamp(p*2))};transform:scale(${.85+.15*p})`}));
 }
 
