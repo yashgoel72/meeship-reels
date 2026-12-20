@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PJ;src:url(assets/pj500.ttf);font-weight:500}
+@font-face{font-family:PJ;src:url(assets/pj700.ttf);font-weight:700}
+@font-face{font-family:PJ;src:url(assets/pj800.ttf);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+body{font-family:PJ,Inter,sans-serif;color:#0F172A}
+#stage{position:absolute;inset:0;overflow:hidden;
+ background:radial-gradient(900px 700px at 85% 12%,#FFE0EF 0%,rgba(255,224,239,0) 70%),
+ radial-gradient(900px 800px at 10% 70%,#E8EEFF 0%,rgba(232,238,255,0) 70%),linear-gradient(180deg,#FFF8FB,#F6F7FF)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.el{position:absolute;will-change:transform,opacity}
+.h1{left:84px;top:250px;font-weight:800;font-size:118px;line-height:1.0;letter-spacing:-2px;text-transform:uppercase}
+.h2{font-weight:800;font-size:46px;letter-spacing:.5px;text-transform:uppercase;color:#1E293B;margin-top:14px}
+.pink{color:#FF3D96}.green{color:#10B981}.red{color:#EF4444}.navy{color:#1E3A8A}.amber{color:#F59E0B}
+.card{background:#fff;border-radius:34px;box-shadow:0 24px 60px rgba(30,58,138,.13),0 0 0 2px rgba(15,23,42,.05);overflow:hidden}
+.tag{display:inline-block;font-weight:800;font-size:22px;letter-spacing:1px;padding:8px 16px;border-radius:999px;text-transform:uppercase}
+.row{display:flex;justify-content:space-between;align-items:center}
+.cap{left:60px;right:60px;top:1390px;text-align:center;font-weight:800;font-size:64px;line-height:1.18;text-transform:uppercase;letter-spacing:-.5px}
+.cap span{display:inline-block;margin:0 9px;transform-origin:50% 80%}
+.foot{left:0;right:0;top:1600px;text-align:center;font-weight:700;font-size:21px;letter-spacing:1.5px;color:#94A3B8;text-transform:uppercase}
+.btn{border-radius:22px;font-weight:800;text-align:center;color:#fff}
+.win{background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(15,23,42,.16),0 0 0 2px rgba(15,23,42,.05);overflow:hidden}
+.winbar{height:54px;background:#F1F5F9;display:flex;align-items:center;padding:0 20px;gap:10px;font-weight:700;font-size:22px;color:#334155}
+.dot{width:14px;height:14px;border-radius:50%}
+.chk{display:inline-flex;width:64px;height:64px;border-radius:50%;background:#10B981;color:#fff;align-items:center;justify-content:center;font-size:40px;font-weight:800}
+</style></head>
+<body><div id="stage">
+<div class="blob" style="width:520px;height:520px;left:-160px;top:1250px;background:#FFD1E6"></div>
+<div class="blob" style="width:480px;height:480px;right:-140px;top:420px;background:#DCE6FF"></div>
+</div>
+<script>
+const TL = window.__TL;            // injected
+const lineById = Object.fromEntries(TL.lines.map(l=>[l.id,l]));
+const S = id => lineById[id].start, E = id => lineById[id].end;
+// scene windows: from start of a line to start of next scene's first line
+const ORDER = TL.lines.map(l=>l.id);
+function win(a,b){ // from line a start to (line after b) start
+  const i=ORDER.indexOf(b); const end = i+1<ORDER.length ? S(ORDER[i+1]) : TL.total;
+  return [S(a)-0.12, end-0.02];
+}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(t,a,d=.35)=>back(lin(t,a,a+d));
+const stage=document.getElementById('stage');
+const els=[];
+function add(html,cls,style,range,fn){
+  const d=document.createElement('div'); d.className='el '+(cls||''); d.style.cssText=style||''; d.innerHTML=html;
+  stage.appendChild(d); els.push({d,range,fn}); return d;
+}
+// default enter/exit: fade+slide
+function std(t,[a,b],dy=40){const i=eo(lin(t,a,a+.3)),o=1-lin(t,b-.18,b);return {o:Math.min(i,o),y:(1-i)*dy}}
+function headline(range,html){
+  add(html,'h1','',range,(t,r)=>{const s=std(t,r,60);const sc=.9+.1*pop(t,r[0]+.02,.4);return `opacity:${s.o};transform:translateY(${s.y}px) scale(${sc});transform-origin:0 50%`});
+}
+const W=1080;
+function rs(n){return '₹'+n}
+
+/* ---------- HOOK + KAISE ---------- */
+{const r=win('hook','kaise');
+ headline(win('hook','hook'),`<span class="pink">₹92</span> SASTA<div class="h2">Same product · same margin</div>`);
+ headline(win('kaise','kaise'),`<span class="pink" style="font-size:170px">KAISE?</span>`);
+ const card=(img,label,lc,ship,sc)=>`<div class="card" style="width:400px;padding:18px">
+   <div style="margin-bottom:12px"><span class="tag" style="background:${lc};color:#fff">${label}</span></div>
+   <div style="width:364px;height:364px;border-radius:22px;overflow:hidden;background:#f8fafc"><img src="${img}" style="width:100%;height:100%;object-fit:cover"></div>
+   <div style="font-weight:700;font-size:26px;margin:14px 4px 6px">Red Jutti · Size 9</div>
+   <div class="row" style="font-size:24px;color:#64748B;font-weight:700;margin:0 4px">Meesho price <b style="color:#0F172A">₹300</b></div>
+   <div class="row" style="margin:10px 0 0;padding:12px 14px;border-radius:16px;background:${sc}1A;font-weight:800;font-size:28px">Shipping <span style="color:${sc};font-size:44px">₹${ship}</span></div></div>`;
+ const pos=(t,a,x,dir)=>{const s=std(t,r);const k=eo(lin(t,a,a+.45));const kk=lin(t,S('kaise'),S('kaise')+.5);
+   const sc=1-.12*eo(kk);return `opacity:${s.o};transform:translate(${x+dir*(1-k)*500}px,${560+s.y+ (1-k)*0 - 60*eo(kk)}px) scale(${sc});transform-origin:50% 0`};
+ add(card('assets/orig147.jpg','Purani photo','#64748B',147,'#EF4444'),'','left:0;top:0',r,(t)=>pos(t,S('hook')+.2,60,-1));
+ add(card('assets/tile1.jpg','MeeShip photo','#FF3D96',55,'#10B981'),'','left:0;top:0',r,(t)=>pos(t,S('hook')+.5,620,1));
+ add(`<div style="width:150px;height:150px;border-radius:50%;background:#F59E0B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:44px;box-shadow:0 12px 30px rgba(245,158,11,.45);border:8px solid #fff">−₹92</div>`,'','left:465px;top:930px',r,(t)=>{const s=std(t,r);const p=pop(t,S('hook')+1.6,.45);const kk=eo(lin(t,S('kaise'),S('kaise')+.5));return `opacity:${Math.min(s.o,clamp(p*3))};transform:translateY(${-60*kk}px) scale(${p*(1-.12*kk)})`});
+ add(`<div class="btn" style="background:#1E3A8A;font-size:34px;padding:20px 40px;letter-spacing:1px">SAME PROFIT MARGIN ✓</div>`,'','left:0;right:0;top:1220px;display:flex;justify-content:center',win('hook','hook'),(t,r)=>{const s=std(t,r);const p=pop(t,S('hook')+3.6,.4);return `opacity:${Math.min(s.o,clamp(p*3))};transform:scale(${p})`});
+}
+
+/* ---------- BEFORE / AFTER ---------- */
+{const r=win('before','after');
+ headline(win('before','before'),`SHIPPING<br><span class="red">CHARGE</span><div class="h2">Purani photo · real Meesho panel</div>`);
+ headline(win('after','after'),`WAHI JUTTI<br><span class="green">NAYI PHOTO</span><div class="h2">Same ₹300 price · real Meesho panel</div>`);
+ const shot=(img,ring)=>`<div class="card" style="width:920px;padding:14px;box-shadow:0 24px 60px rgba(30,58,138,.13),0 0 0 4px ${ring}"><img src="${img}" style="width:100%;display:block;border-radius:22px"></div>`;
+ const bL=S('before'), aL=S('after');
+ add(shot('assets/meesho-147-ship.png','#FCA5A5'),'','left:80px;top:610px',r,(t)=>{const s=std(t,r);const i=eo(lin(t,bL+.1,bL+.6));const out=eo(lin(t,aL,aL+.45));return `opacity:${Math.min(s.o,i)*(1-out)};transform:translate(${-out*300}px,${(1-i)*120}px)`});
+ add(shot('assets/meesho-55-ship.png','#6EE7B7'),'','left:80px;top:610px',r,(t)=>{const s=std(t,r);const i=eo(lin(t,aL+.1,aL+.55));return `opacity:${Math.min(s.o,i)};transform:translate(${(1-i)*300}px,0)`});
+ // bars
+ const bar=(val,col,lab,max=150)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:290px;width:300px">
+   <div class="v" style="font-weight:800;font-size:54px;color:${col};margin-bottom:8px">₹${val}</div>
+   <div class="b" style="width:170px;border-radius:20px 20px 8px 8px;background:${col};height:${val/max*190}px;transform-origin:50% 100%"></div>
+   <div style="font-weight:800;font-size:24px;color:#475569;margin-top:12px;letter-spacing:1px">${lab}</div></div>`;
+ const b1=add(bar(147,'#EF4444','PURANI PHOTO'),'','left:200px;top:1070px',r,(t)=>{const s=std(t,r);return `opacity:${s.o}`});
+ const b2=add(bar(55,'#10B981','MEESHIP PHOTO'),'','left:580px;top:1070px',r,(t)=>{const s=std(t,r);return `opacity:${s.o}`});
+ const wt=(id,w)=>lineById[id].words.find(x=>x.w.includes(w)).t;
+ const g1=wt('before','₹147'), g2=wt('after','₹55!');
+ els.push({range:r,fn:(t)=>{const k1=eo(lin(t,g1-.3,g1+.4)),k2=eo(lin(t,g2-.3,g2+.4));
+   b1.querySelector('.b').style.transform=`scaleY(${k1})`;b1.querySelector('.v').style.opacity=k1;
+   b2.querySelector('.b').style.transform=`scaleY(${k2})`;b2.querySelector('.v').style.opacity=k2;return null}});
+}
+
+/* ---------- CHOOSE ---------- */
+{const r=win('choose','choose');
+ headline(r,`<div style="font-size:92px">CUSTOMER<br><span class="pink">KISKO CHUNEGA?</span></div>`);
+ const phone=(img,ship,tot,col)=>`<div style="width:420px;height:760px;border-radius:56px;background:#0F172A;padding:16px"><div style="width:100%;height:100%;border-radius:42px;background:#fff;overflow:hidden;padding:22px">
+  <div class="row" style="font-weight:800;font-size:22px;color:#64748B;margin-bottom:14px">Meesho <span>🛒</span></div>
+  <div style="height:300px;border-radius:22px;overflow:hidden"><img src="${img}" style="width:100%;height:100%;object-fit:cover"></div>
+  <div style="font-weight:700;font-size:26px;margin:16px 0 10px">Red Jutti · Size 9</div>
+  <div class="row" style="font-size:24px;font-weight:700;color:#64748B">Price <span style="color:#0F172A">₹300</span></div>
+  <div class="row" style="font-size:24px;font-weight:700;color:#64748B;margin-top:6px">+ Shipping <span style="color:${col}">₹${ship}</span></div>
+  <div style="border-top:2px dashed #E2E8F0;margin:14px 0"></div>
+  <div class="row" style="font-size:28px;font-weight:800">Total <span style="font-size:46px;color:${col}">₹${tot}</span></div>
+  <div class="btn" style="background:#9F2089;font-size:26px;padding:16px;margin-top:16px">Add to cart</div></div></div>`;
+ const a=S('choose');
+ add(phone('assets/orig147.jpg',147,447,'#EF4444'),'','left:90px;top:520px;transform-origin:50% 0',r,(t)=>{const s=std(t,r);const i=eo(lin(t,a,a+.4));const dim=lin(t,a+2.4,a+2.8);return `opacity:${s.o*(1-.55*dim)};transform:translateY(${(1-i)*200}px) scale(${.86-.04*dim})`});
+ add(phone('assets/tile1.jpg',55,355,'#10B981'),'','left:570px;top:520px;transform-origin:50% 0',r,(t)=>{const s=std(t,r);const i=eo(lin(t,a+.15,a+.55));const up=back(lin(t,a+2.4,a+2.9));return `opacity:${s.o};transform:translateY(${(1-i)*200}px) scale(${.86+.05*up})`});
+ add(`<div style="width:130px;height:130px;border-radius:50%;border:10px solid #10B981;background:rgba(16,185,129,.15)"></div>`,'','left:715px;top:1030px',r,(t)=>{const p=lin(t,a+2.3,a+2.9);return `opacity:${p>0&&p<1?1-p:0};transform:scale(${.4+p*1.2})`});
+ add(`<div class="btn" style="background:#10B981;font-size:38px;padding:18px 34px">₹92 SASTA ✓</div>`,'','left:0;right:0;top:1215px;display:flex;justify-content:center',r,(t)=>{const s=std(t,r);const p=pop(t,a+2.6,.4);return `opacity:${Math.min(s.o,clamp(p*3))};transform:scale(${p}) rotate(-4deg)`});
+}
+
+/* ---------- SUNO ---------- */
+{const r=win('suno','suno');const a=S('suno');
+ add(`<div style="font-weight:800;font-size:200px;line-height:.95;color:#FF3D96;text-align:center">AB<br>SUNO!</div><div style="text-align:center;font-weight:800;font-size:48px;margin-top:20px;color:#1E293B">INTERESTING BAAT 👀</div>`,'','left:0;right:0;top:560px',r,(t)=>{const s=std(t,r,0);const p=pop(t,a,.35);const sh=Math.sin(t*60)*4*clamp(1-lin(t,a+.3,a+.8));return `opacity:${s.o};transform:scale(${p}) translateX(${sh}px)`});
+}
+
+/* ---------- WHY (editor) ---------- */
+{const r=win('why','why');const a=S('why'),d=E('why')-a;
+ headline(r,`PHOTO BADLO<br><span class="pink">SHIPPING BADLE</span>`);
+ const tiles=['tile8','tile4','tile3','tile1'], q=[73,61,59,55];
+ const ed=add(`<div class="win" style="width:920px"><div class="winbar"><span class="dot" style="background:#F87171"></span><span class="dot" style="background:#FBBF24"></span><span class="dot" style="background:#34D399"></span>&nbsp; Photo variations</div>
+  <div style="display:flex;padding:24px;gap:24px">
+   <div style="position:relative;width:520px;height:520px;border-radius:20px;overflow:hidden;background:#F8FAFC">
+    ${tiles.map((x,i)=>`<img class="im" data-i="${i}" src="assets/${x}.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`).join('')}
+    <div class="frame" style="position:absolute;border:5px solid #FF3D96;border-radius:12px"></div></div>
+   <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+    <div style="font-weight:800;font-size:22px;color:#94A3B8;letter-spacing:1px">SHIPPING QUOTE</div>
+    ${q.map((v,i)=>`<div class="q" data-i="${i}" style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:#F8FAFC;border:3px solid transparent"><img src="assets/${tiles[i]}.jpg" style="width:72px;height:72px;border-radius:12px;object-fit:cover"><span style="font-weight:800;font-size:40px;color:${i==3?'#10B981':'#0F172A'}">₹${v}</span></div>`).join('')}
+   </div></div>
+  <div style="margin:0 24px 24px;padding:14px;border-radius:14px;background:#ECFDF5;color:#047857;font-weight:800;font-size:24px;text-align:center;letter-spacing:.5px">PRODUCT SAME · SIRF ANGLE / CROP / FRAMING ALAG</div></div>`,'','left:80px;top:590px',r,(t)=>{const s=std(t,r,120);return `opacity:${s.o};transform:translateY(${s.y}px)`});
+ els.push({range:r,fn:(t)=>{const step=d/4;const k=Math.min(3,Math.floor(clamp((t-a)/step,0,3.99)));
+   ed.querySelectorAll('.im').forEach(im=>{const i=+im.dataset.i;im.style.opacity=i<=k?1:0;});
+   const ph=((t-a)%step)/step;const f=ed.querySelector('.frame');const m=30+30*Math.sin(ph*Math.PI);f.style.left=f.style.top=f.style.right=f.style.bottom=m+'px';
+   ed.querySelectorAll('.q').forEach(el=>{const i=+el.dataset.i;el.style.opacity=i<=k?1:.25;el.style.borderColor=i==k?(i==3?'#10B981':'#FF3D96'):'transparent'});return null}});
+}
+
+/* ---------- PAIN ---------- */
+{const r=win('pain','pain');const a=S('pain');
+ headline(r,`<span class="red">REPEAT ×48</span><div class="h2" style="font-size:56px;text-transform:none">kitni baar? 😩</div>`);
+ const w=(n,txt,extra)=>`<div class="win" style="width:600px"><div class="winbar"><span class="dot" style="background:#F87171"></span><span class="dot" style="background:#FBBF24"></span><span class="dot" style="background:#34D399"></span>&nbsp; ${n}. ${txt}</div><div style="height:190px;display:flex;align-items:center;justify-content:center;gap:24px">${extra}</div></div>`;
+ const spin=`<div class="sp" style="width:70px;height:70px;border-radius:50%;border:9px solid #E2E8F0;border-top-color:#FF3D96"></div>`;
+ const W3=[[w(1,'Photo edit karo',`<img src="assets/tile8.jpg" style="height:150px;border-radius:12px">`+spin),90,560],
+          [w(2,'Meesho pe upload',`<span style="font-size:80px">⬆️</span>`+spin),300,760],
+          [w(3,'Shipping check',`<span style="font-weight:800;font-size:80px;color:#EF4444">₹147</span>`+spin),390,960]];
+ W3.forEach(([h,x,y],i)=>{const el=add(h,'',`left:${x}px;top:${y}px`,r,(t)=>{const s=std(t,r);const loop=(t-a-i*.35);const p=pop(t,a+i*.35,.4);
+   el.querySelector('.sp').style.transform=`rotate(${t*540}deg)`;
+   const jig=Math.sin((t-a)*3+i)*6;return `opacity:${Math.min(s.o,clamp(p*3))};transform:scale(${p}) translateY(${jig}px) rotate(${(i-1)*2}deg)`});});
+ add(`<div style="width:860px;height:26px;border-radius:13px;background:#FEE2E2;overflow:hidden"><div class="tb" style="height:100%;background:#EF4444;border-radius:13px"></div></div><div style="font-weight:800;font-size:26px;color:#EF4444;margin-top:10px;letter-spacing:1px">⏱ GHANTE BARBAAD</div>`,'','left:110px;top:1230px',r,(t)=>{const s=std(t,r);return `opacity:${s.o}`});
+ els.push({range:r,fn:(t)=>{const b=document.querySelectorAll('.tb');b.forEach(x=>x.style.width=(5+90*eo(lin(t,a,E('pain'))))+'%');return null}});
+}
+
+/* ---------- MEESHIP + PICK ---------- */
+{const r=win('meeship','pick');const a=S('meeship'),p0=S('pick');
+ headline(win('meeship','meeship'),`<span class="navy">MEE</span><span class="pink">SHIP</span><div class="h2">har variation ka shipping test</div>`);
+ headline(win('pick','pick'),`<span class="green">SABSE KAM</span><br>SHIPPING ✓`);
+ const panel=add(`<div style="width:940px;border-radius:30px;background:#0F1B4D;padding:26px;box-shadow:0 30px 70px rgba(15,27,77,.35)">
+   <div class="row" style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:14px"><img src="assets/logo.jpg" style="width:54px;height:54px;border-radius:50%"><span style="color:#fff;font-weight:800;font-size:32px">MeeShip</span></div><span class="cnt" style="color:#A5B4FC;font-weight:700;font-size:24px"></span></div>
+   <div style="display:flex;gap:20px;align-items:center">
+     <div style="text-align:center"><img src="assets/orig147.jpg" style="width:170px;height:170px;border-radius:18px;object-fit:cover;border:4px solid #334155"><div style="color:#CBD5E1;font-weight:700;font-size:20px;margin-top:8px">YOUR PHOTO</div></div>
+     <div style="color:#FF3D96;font-size:60px;font-weight:800">→</div>
+     <div class="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex:1">
+      ${[1,2,3,4,5,6,7,8,9,10].map(i=>`<img class="gt" data-i="${i}" src="assets/tile${i}.jpg" style="width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;border:3px solid transparent">`).join('')}
+     </div></div>
+   <div style="margin-top:24px;height:18px;border-radius:9px;background:#1E2A66;overflow:hidden"><div class="pb" style="height:100%;background:linear-gradient(90deg,#FF3D96,#A78BFA);border-radius:9px"></div></div>
+   <div class="res" style="margin-top:20px;border-radius:18px;background:#10B981;color:#fff;font-weight:800;font-size:34px;padding:18px;text-align:center">LOWEST SHIPPING FOUND: ₹55 ✓</div>
+ </div>`,'','left:70px;top:600px',r,(t)=>{const s=std(t,r,120);return `opacity:${s.o};transform:translateY(${s.y}px)`});
+  els.push({range:r,fn:(t)=>{const g=lin(t,a+2.2,p0-.2);const n=Math.round(g*48);
+   panel.querySelector('.cnt').textContent=t<a+2.2?'':`Checking shipping ${n}/48`;
+   panel.querySelector('.pb').style.width=(g*100)+'%';
+   panel.querySelectorAll('.gt').forEach(el=>{const i=+el.dataset.i;const on=lin(t,a+2.2+i*.35,a+2.5+i*.35);const pk=lin(t,p0,p0+.3);
+     el.style.opacity=on*(i==1?1:1-.7*pk);el.style.transform=`scale(${(.6+.4*eo(on))*(i==1?1+.25*eo(pk):1)})`;el.style.position='relative';el.style.zIndex=i==1?2:1;el.style.borderColor=(i==1&&pk>0)?'#10B981':'transparent'});
+   const rr=pop(t,p0+.1,.4);const res=panel.querySelector('.res');res.style.opacity=clamp(rr*3);res.style.transform=`scale(${rr})`;return null}});
+}
+
+/* ---------- SAME ---------- */
+{const r=win('same','same');const ws=lineById['same'].words;const wt=w=>ws.find(x=>x.w.startsWith(w)).t;
+ headline(r,`SIRF PHOTO<br><span class="pink">SMART</span>`);
+ const rows=[['Product','📦',wt('Product')],['Packaging','🎁',ws[2].t],['Price ₹300','🏷️',ws[4].t]];
+ rows.forEach(([lab,ic,tt],i)=>{add(`<div class="card row" style="width:900px;padding:28px 36px;border-radius:28px"><span style="font-weight:800;font-size:52px">${ic} ${lab}</span><span style="display:flex;align-items:center;gap:16px;font-weight:800;font-size:40px;color:#10B981">SAME <span class="chk">✓</span></span></div>`,'',`left:90px;top:${600+i*190}px`,r,(t)=>{const s=std(t,r);const p=eo(lin(t,tt-.15,tt+.3));return `opacity:${Math.min(s.o,p)};transform:translateX(${(1-p)*-200}px)`})});
+ add(`<div class="btn" style="background:#FF3D96;font-size:60px;padding:24px 50px;box-shadow:0 18px 40px rgba(255,61,150,.4)">BAS PHOTO SMART ✨</div>`,'','left:0;right:0;top:1180px;display:flex;justify-content:center',r,(t)=>{const s=std(t,r);const p=pop(t,ws[6].t-.1,.45);return `opacity:${Math.min(s.o,clamp(p*3))};transform:scale(${p}) rotate(-3deg)`});
+}
+
+/* ---------- GAIN ---------- */
+{const r=win('gain','gain');const ws=lineById['gain'].words;
+ headline(r,`KYA<br><span class="green">MILEGA?</span>`);
+ const items=[['🛒','Customer ko kam price','#FF3D96',ws[0].t],['🏷️','Competitor se sasta','#10B981',ws[5].t],['💰','Margin wahi','#1E3A8A',ws[12].t]];
+ items.forEach(([ic,tx,c,tt],i)=>add(`<div class="card" style="width:900px;padding:30px 36px;display:flex;align-items:center;gap:28px;border-left:14px solid ${c}"><span style="font-size:70px">${ic}</span><span style="font-weight:800;font-size:48px">${tx}</span></div>`,'',`left:90px;top:${640+i*190}px`,r,(t)=>{const s=std(t,r);const p=back(lin(t,tt-.1,tt+.35));return `opacity:${Math.min(s.o,clamp(p*2))};transform:scale(${.85+.15*p})`}));
+}
+
+/* ---------- CTA ---------- */
+{const r=[S('cta')-.12,TL.total+1];const a=S('cta');const ws=lineById['cta'].words;const wt=w=>ws.find(x=>x.w.startsWith(w)).t;
+ headline(r,`EK KADAM<br><span class="pink">AAGE RAHO</span>`);
+ add(`<div class="card" style="width:420px;padding:14px;box-shadow:0 24px 60px rgba(16,185,129,.3),0 0 0 5px #10B981"><img src="assets/tile1.jpg" style="width:100%;border-radius:20px;display:block"></div><div class="btn" style="position:absolute;left:250px;top:-30px;background:#10B981;font-size:34px;padding:14px 24px;white-space:nowrap">₹55 shipping</div>`,'','left:330px;top:590px',r,(t)=>{const s=std(t,r);const p=pop(t,a+.1,.45);return `opacity:${Math.min(s.o,clamp(p*3))};transform:scale(${p})`});
+ add(`<div style="display:flex;flex-direction:column;align-items:center;gap:18px"><div class="btn" style="display:flex;align-items:center;gap:20px;background:#1E3A8A;font-size:64px;padding:26px 50px;box-shadow:0 20px 50px rgba(30,58,138,.35)"><img src="assets/logo.jpg" style="width:80px;height:80px;border-radius:50%;border:4px solid #fff">meeship.in</div><div style="font-weight:800;font-size:40px;color:#FF3D96">👆 LINK IN BIO</div></div>`,'','left:0;right:0;top:1090px;display:flex;justify-content:center',r,(t)=>{const s=std(t,r);const p=pop(t,wt('meeship.in')-.15,.45);const pulse=1+.03*Math.sin(t*7)*clamp(lin(t,wt('meeship.in')+.5,wt('meeship.in')+.8));return `opacity:${Math.min(s.o,clamp(p*3))};transform:scale(${p*pulse})`});
+}
+
+/* ---------- CAPTIONS ---------- */
+const cap=add('','cap','',[0,TL.total+1],()=>null);
+const chunks=[];
+TL.lines.forEach(l=>{let cur=[];l.words.forEach((w,i)=>{cur.push(w);const end=/[.!?,]$/.test(w.w);if(cur.length>=4||(end&&cur.length>=2)||i==l.words.length-1){chunks.push({words:cur,end:l.end});cur=[]}})});
+chunks.forEach((c,i)=>{c.start=c.words[0].t;c.stop=i+1<chunks.length?Math.min(chunks[i+1].words[0].t,c.end+0.25):c.end+0.6;});
+function wcol(w){if(/₹(147|447)/.test(w))return '#EF4444';if(/₹/.test(w))return '#10B981';if(/meesho|meeship/i.test(w))return '#FF3D96';return null}
+let lastChunk=-1;
+els.push({range:[0,TL.total+1],fn:(t)=>{const i=chunks.findIndex(c=>t>=c.start-.05&&t<c.stop);
+  if(i!==lastChunk){cap.innerHTML=i<0?'':chunks[i].words.map(w=>`<span>${w.w.replace(/[,]$/,'')}</span>`).join('');lastChunk=i}
+  if(i<0)return null;const c=chunks[i];
+  cap.querySelectorAll('span').forEach((s,k)=>{const w=c.words[k];const nx=c.words[k+1]?c.words[k+1].t:c.stop;const on=t>=w.t-.04;const act=on&&t<nx;
+    const p=back(lin(t,w.t-.04,w.t+.16));const col=wcol(w.w);
+    s.style.opacity=on?1:.0;s.style.color=act?(col||'#FF3D96'):(col||'#0F172A');s.style.transform=`scale(${on?.8+.2*p:.8})`;});return null}});
+
+/* ---------- FOOTER ---------- */
+add('Real Meesho panel screenshots · same ₹300 jutti · results vary by product','foot','',[0,TL.total+1],()=>null);
+
+window.setTime=function(t){for(const e of els){const [a,b]=e.range;const inR=t>=a&&t<=b;
+  if(e.d&&e.d.dataset.base===undefined)e.d.dataset.base=e.d.style.cssText;
+  if(!inR){if(e.d)e.d.style.cssText=e.d.dataset.base+';visibility:hidden';continue}
+  const st=e.fn(t,e.range);if(e.d)e.d.style.cssText=e.d.dataset.base+';'+(st||'');}};
+window.__ready=true;
+</script></body></html>
