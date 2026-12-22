@@ -1,0 +1,4 @@
+// node render.js s 1 2 3 -> stills; node render.js v <offset> <step> -> frames
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/index.html');await p.waitForFunction(()=>window.ready,null,{timeout:20000});fs.mkdirSync(__dirname+'/f',{recursive:true});
+const snap=async(t,f)=>{await p.evaluate(t=>seek(t),t);await p.screenshot({path:f,type:'jpeg',quality:94})};const a=process.argv.slice(2);
+if(a[0]==='s')for(const t of a.slice(1))await snap(+t,`f/s_${t}.jpg`);else for(let i=+a[1];i<Math.round((require("./tl.json").END)*30);i+=+a[2])await snap(i/30,`f/${String(i).padStart(5,'0')}.jpg`);await b.close()})()
