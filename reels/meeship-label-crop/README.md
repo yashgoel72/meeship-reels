@@ -16,5 +16,5 @@
    - `font/`: Kalam and Poppins from Google Fonts, with `f.css`.
    - `foot/`: 30fps 1080x1920 JPEGs, `001.jpg` up, from Mixkit Free License videos: `tape` (42137, from 1.0s, 90 frames), `paper` (39856, from 0.6s at 2x speed, at least 80 frames), `woman` (25575, 5.4s to 7.0s).
    - `sfx/<id>.mp3`: Mixkit sound effects by the ids in `mix.py`; `mus/403.mp3` is Mixkit track 403.
-5. `python3 plan.py` (voice on a 130 bpm grid), `node render.js meta | grep total > meta.json`, `python3 mix.py`, then `STEP=4 node render.js v K 728` for K = 0 to 3, then:
+5. `python3 plan.py` (voice on a 130 bpm grid), `node render.js meta | grep total > meta.json`, `python3 mix.py`, clear old frames with `rm -rf out/f` (existing frames are skipped, so a stopped render can resume), then `STEP=4 node render.js v K 728` for K = 0 to 3, then:
    `ffmpeg -framerate 30 -i out/f/%05d.jpg -i mix.wav -vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset medium -crf 22 -maxrate 11M -bufsize 20M -c:a aac -b:a 192k -movflags +faststart -t 24.2 out.mp4`
