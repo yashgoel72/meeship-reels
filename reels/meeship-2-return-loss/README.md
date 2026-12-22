@@ -4,7 +4,7 @@
 
 - Maths: Rs 30 x 8 delivered = Rs 240; 2 customer returns x about Rs 175 = Rs 350; loss Rs 110; Rs 350 / 8 = about Rs 44 per order.
 - The calculator on the phone uses the same story: price Rs 315, cost Rs 270 and 5% GST (Rs 15) leave Rs 30 margin. With 20% returns at Rs 175 it shows -Rs 11 per dispatched order (-Rs 110 per 10) and -Rs 14 per delivered order. Shipping, packaging and other costs are 0 because the Rs 30 margin is already after them.
-- Cover: use `thumb_offset_ms` 1200 (the first frame has parcels in motion).
+- Cover: use `thumb_offset_ms` 2000 (the first frame has parcels in motion).
 - Rs 175 is reported by sellers (instagram.com/reel/DewXqeMjwy4), not an official Meesho rate. The Reel says "kareeb" and shows a note to check your own panel.
 - Voices are AI (Azure en-IN-Arjun:DragonHDV3Neural and hi-IN-Diya:DragonLatestNeural), so publish with the AI label on.
 
