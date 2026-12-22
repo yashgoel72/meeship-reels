@@ -86,8 +86,9 @@ function drawPage(i,t){const P=pages[i];let key='';for(const it of P.items)key+=
   g.restore()}P.t.needsUpdate=true}
 function penAt(t){let best=null;for(let i=0;i<2;i++)for(const it of pages[i].items){if(it.t0<0)continue;if(t>=it.t0-.02&&t<=it.t0+it.d+.02){const p=pr(t,it.t0,it.t0+it.d);let x,y;if(it.k==='w'){pages[i].g.font=`700 ${it.size}px Kalam`;it.w??=pages[i].g.measureText(it.text).width;x=it.x+it.w*p;y=it.y-it.size*(.32+.28*Math.sin(p*it.text.length*4.4))}else{const v=new THREE.CatmullRomCurve3(it.pts.map(q=>new THREE.Vector3(q[0],q[1],0))).getPoint(p);x=v.x;y=v.y}best={x,y,c:it.color}}}return best}
 const pgGeo=new THREE.PlaneGeometry(NW,NH,6,48);pgGeo.rotateX(-Math.PI/2);const pg0=pgGeo.attributes.position.array.slice();
-const pm1=new THREE.MeshStandardMaterial({map:pages[0].t,normalMap:paperN,normalScale:new THREE.Vector2(.5,.5),roughness:.92,side:2});
+const pm1=new THREE.MeshStandardMaterial({map:pages[0].t,normalMap:paperN,normalScale:new THREE.Vector2(.5,.5),roughness:.92,shadowSide:2});
 const page1=new THREE.Mesh(pgGeo,pm1);page1.position.y=.252;page1.castShadow=page1.receiveShadow=true;nb.add(page1);
+const back1=new THREE.Mesh(pgGeo,new THREE.MeshStandardMaterial({map:ctex(base),normalMap:paperN,roughness:.92,side:THREE.BackSide}));back1.position.y=.252;nb.add(back1);
 const page2=new THREE.Mesh(new THREE.PlaneGeometry(NW,NH).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:pages[1].t,normalMap:paperN,normalScale:new THREE.Vector2(.5,.5),roughness:.92}));page2.position.y=.244;page2.receiveShadow=true;nb.add(page2);
 let lastFlip=-1;
 function flip(p){if(p===lastFlip)return;lastFlip=p;const a=pgGeo.attributes.position;const rows=49,cols=7,ds=NH/48;let y=0,z=-NH/2;for(let r=0;r<rows;r++){const s=r/48;const th=Math.PI*cl(p*1.7-.7*(1-s))*.985;if(r){y+=Math.sin(th)*ds;z+=Math.cos(th)*ds}for(let c=0;c<cols;c++){const k=r*cols+c;a.setXYZ(k,pg0[k*3],y+(p>0&&p<1?Math.sin(c*.9+s*5)*.03*s:0),z)}}a.needsUpdate=true;pgGeo.computeVertexNormals()}
@@ -162,9 +163,9 @@ function rich(txt,y,size,sc,f){G.save();G.translate(W/2,y);G.scale(sc,sc);G.text
  lines.forEach((l,j)=>{const tw=l.reduce((a,q)=>a+q[2]+sp,-sp);let px=-tw/2,py=(j-(lines.length-1)/2)*size*1.14;for(const q of l){G.lineWidth=size*.24;G.strokeStyle='#0b0b0d';G.shadowColor='rgba(0,0,0,.5)';G.shadowBlur=18;G.shadowOffsetY=6;G.strokeText(q[0],px,py);G.shadowColor='transparent';G.fillStyle=q[1]?'#ffd91a':f?'#ffd3e4':'#fff';G.fillText(q[0],px,py);px+=q[2]+sp}});G.restore()}
 function overlay(t){
  G.globalAlpha=1;G.drawImage(vig,0,0);G.globalCompositeOperation='overlay';G.drawImage(grain[Math.floor(t*30)%4],0,0,W,H);G.globalCompositeOperation='source-over';
- if(t<c1){const k=t<.02?1:1;rich('*10* ORDER',270,150,k);if(t>=at('a1',.62))rich('*2* RETURN',430,150,back(pr(t,at('a1',.62),at('a1',.62)+.14))*.999+.001);if(t>=at('a1',1.68))rich('kitna *kamaya?*',1390,104,back(pr(t,at('a1',1.68),at('a1',1.68)+.14)))}
+ if(t<c1){const k=t<.02?1:1;rich('*10* ORDER',270,150,k);rich('*2* RETURN',430,150,t<at('a1',.62)?1:1+.18*Math.exp(-(t-at('a1',.62))*9));if(t>=at('a1',1.68))rich('kitna *kamaya?*',1390,104,back(pr(t,at('a1',1.68),at('a1',1.68)+.14)))}
  for(const c of C)if(t>=c.s&&t<c.e)rich(c.txt,1400,c.txt.length<12?122:92,.82+.18*back(pr(t,c.s,c.s+.11)),c.f);
- if(t>c4&&t<c5){G.font='700 33px Poppins';G.textAlign='center';G.fillStyle='rgba(10,10,12,.78)';G.beginPath();G.roundRect(W/2-430,1545,860,58,29);G.fill();G.fillStyle='rgba(255,255,255,.95)';G.strokeStyle='rgba(0,0,0,.75)';G.lineWidth=7;const s='sellers ka bataya rate · apna panel check karo';G.fillText(s,W/2,1586)}
+ if(t>c4&&t<c5){G.font='700 37px Poppins';G.textAlign='center';G.fillStyle='rgba(10,10,12,.78)';G.beginPath();G.roundRect(W/2-475,1192,950,66,33);G.fill();G.fillStyle='rgba(255,255,255,.95)';G.strokeStyle='rgba(0,0,0,.75)';G.lineWidth=7;const s='sellers ka bataya rate · apna panel check karo';G.fillText(s,W/2,1238)}
  if(t>=at('a7')){const k=back(pr(t,at('a7'),at('a7')+.2));rich('*FREE* calculator',290,90,k);if(t>=at('a7',1.35))rich('link in *bio*',420,120,back(pr(t,at('a7',1.35),at('a7',1.35)+.16)));
   G.save();G.globalAlpha=pr(t,at('a7',.4),at('a7',.7));G.font='800 46px Poppins';G.textAlign='center';G.lineWidth=12;G.strokeStyle='#0b0b0d';G.strokeText('@mee.ship',W/2,1500);G.fillStyle='#fff';G.fillText('@mee.ship',W/2,1500);G.restore()}
  const fl=(s,d,a)=>{if(t>=s&&t<s+d){G.fillStyle=`rgba(255,255,255,${a*(1-(t-s)/d)})`;G.fillRect(0,0,W,H)}};fl(c3+.02,.12,.75);fl(c4-.02,.12,.6);
