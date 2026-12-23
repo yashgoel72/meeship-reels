@@ -23,7 +23,7 @@ const [wd,wr,wn]=[await tx('tex/wood_diff.jpg',1,12,6),await tx('tex/wood_rough.
 const desk=new THREE.Mesh(new THREE.PlaneGeometry(120,60),new THREE.MeshStandardMaterial({map:wd,roughnessMap:wr,normalMap:wn,color:new THREE.Color(1.7,2.05,2.1)}));desk.rotation.x=-Math.PI/2;desk.position.x=22;desk.receiveShadow=true;sc.add(desk);
 
 /* ---------- cues ---------- */
-const sw=at('m1',.72),s1=at('w1',.74),gal=at('m2',.02),c2=at('n2',-.10),s2=at('n2',.26),tg=[at('n2',.52),at('n2',.76)],big=at('n2',1.04),c3=at('w2',-.05),c4=at('a1',-.08),c5=at('a1',1.18),c6=at('w3',-.05),c7=at('m4',-.06),c9=at('c5',-.10),tap=at('c5',.62),c10=at('m6',-.05),mv=at('m6',.12),k1=at('m6',.42),k2=at('m6',1.62),c11=at('w5',-.05),cut=at('m7',.02),c12=at('m8',-.10),ty=at('m8',1.50),fin=TL.END,c13=fin-.34;
+const sw=at('m1',.72),s1=at('w1',.74),gal=at('m2',.02),c2=at('n2',-.10),s2=at('n2',.26),tg=[at('n2',.52),at('n2',.76)],big=at('n2',1.04),c3=at('w2',-.05),c4=at('a1',-.08),c5=at('a1',1.88),c6=at('w3',-.05),c7=at('m4',-.06),c9=at('c5',-.10),tap=at('c5',.62),c10=at('m6',-.05),mv=at('m6',.12),k1=at('m6',.42),k2=at('m6',1.62),c11=at('w5',-.05),cut=at('m7',.02),c12=at('m8',-.10),ty=at('m8',1.50),fin=TL.END,c13=fin-.34;
 const D=.012;
 const emo=(g,e,x,y,s)=>{g.save();g.font=`${s}px "Noto Color Emoji"`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,x,y);g.restore()};
 const P={K:['👗','KURTI','#ef4f9b'],S:['🥻','SAREE','#f5a524'],J:['👡','JUTTI','#3a6df0']};
@@ -137,7 +137,7 @@ function world(t,i){const K=scenes[i][1];if(K===KZ)t-=fin;
 /* ---------- captions: one to three words at a time, on the voice ---------- */
 const C=[];const cap=(n,arr,e=.05)=>arr.forEach(([o,txt],i)=>C.push({s:at(n,o)-.05,e:i<arr.length-1?at(n,arr[i+1][0])-.05:end(n)+e,txt,f:n[0]==='w'}));
 cap('w1',[[0,'bas...'],[.40,'*EK* return?']]);
-cap('a1',[[0,'ye *FREE TOOL*'],[.54,'*BACHAYEGA!*'],[1.24,'*END TAK* dekho'],[1.80,'*LINK* dunga']]);
+cap('a1',[[0,'*TENSION* mat lo'],[.86,'ek *FREE TOOL*'],[1.92,'*END TAK* dekhna'],[2.78,'*LINK* de dunga']]);
 cap('c5',[[0,'*SORT BY SKU*'],[.82,'*DABAO!*']]);
 cap('w2',[[0,'*KYA?!*'],[.48,'*EK* galti se?']]);
 cap('w3',[[0,'par *LABEL*'],[.48,'badle *KAISE?*']]);

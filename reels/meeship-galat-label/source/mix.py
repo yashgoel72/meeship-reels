@@ -4,7 +4,7 @@ def rd(f,ss=0):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
 def lvl(x): # gated loudness of the spoken part
     k=np.sqrt((x[:len(x)//2400*2400,0].reshape(-1,2400)**2).mean(1));return np.sqrt((k[k>k.max()*.25]**2).mean())
-v=np.zeros((N,2));T=.115
+v=np.zeros((N,2));T=.115;MUS=-6
 for n,(a,b,k) in ((n,x) for n,x in TL.items() if n!='END'):
     x=rd(f'vo/{n}_{k}.wav');g=min(T/lvl(x),.80/np.abs(x).max());print(n,'gain dB %.1f'%(20*np.log10(g)),'lvl %.3f'%(lvl(x)*g),'pk %.2f'%(np.abs(x).max()*g));i=int(a*SR);v[i:i+len(x)]+=x[:N-i]*g
 c=lambda n,o=0:TL[n][0]+o
@@ -13,11 +13,13 @@ def ff(x,af):
     r=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',af,'-f','f32le','-ar',str(SR),'-ac','2','-'],input=x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout
     y=np.frombuffer(r,np.float32).reshape(-1,2).astype(float);return np.pad(y,((0,max(0,N-len(y))),(0,0)))[:N]
 v=ff(v,'highpass=f=95:p=2,equalizer=f=260:t=q:w=0.9:g=-2,equalizer=f=1700:t=q:w=0.9:g=1.5,equalizer=f=3400:t=q:w=0.8:g=5,acompressor=threshold=0.09:ratio=3:attack=6:release=90:makeup=1.6')
-B=60/130;big=M['big'];ss=.216+B*40-big
-m=rd('../lab/mus/403.mp3',ss)[:N].copy();m=ff(m,'highpass=f=45,bass=g=-4:f=130');m*=T*10**(-14/20)/np.sqrt((m**2).mean())
+B=60/130;big=M['big'];ss=.216+B*52-big # from the full part of the track
+m=rd('../lab/mus/403.mp3',ss)[:N].copy();m*=T*10**(MUS/20)/np.sqrt((m**2).mean())
+def duck(m,v): # the music dips under the voice and swells back in the gaps
+    r=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/m.f32','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/v.f32','-filter_complex','[0:a][1:a]sidechaincompress=threshold=0.05:ratio=3:attack=15:release=200','-f','f32le','-'],capture_output=True,check=True).stdout
+    y=np.frombuffer(r,np.float32).reshape(-1,2).astype(float);return np.pad(y,((0,max(0,N-len(y))),(0,0)))[:N]
+m.astype(np.float32).tofile('/tmp/m.f32');v.astype(np.float32).tofile('/tmp/v.f32');m=duck(m,v)
 t=np.arange(N)/SR;env=np.ones(N)
-s=np.abs(v[:,0]);w=2400;act=np.convolve(np.repeat(s[:N//w*w].reshape(-1,w).max(1)>.03,w).astype(float),np.ones(9600)/9600,'same');act=np.pad(act,(0,N-len(act)))
-env*=1+.7*(1-act)
 def mute(a,b):
     global env;env=env*(1-np.clip((t-a)/.04,0,1)*np.clip((b-t)/.02,0,1))
 mute(M['gal']+.30,M['c2']+.02);mute(M['cut']-.16,M['cut'])
@@ -43,4 +45,6 @@ for _ in range(4):
     I=out(g)
     if abs(I+12.8)<.15:break
     g+=-12.8-I
+sv=lambda n,a:(wv:=wave.open(n,'wb'),wv.setparams((2,2,SR,0,'NONE','')),wv.writeframes((np.clip(a,-1,1)*32767).astype(np.int16).tobytes()),wv.close())
+sv('/tmp/mv.wav',v);sv('/tmp/mm.wav',m)
 vr=np.sqrt((v**2).mean());print('voice over music dB',round(20*np.log10(vr/np.sqrt((m**2).mean())),1))
