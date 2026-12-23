@@ -1,6 +1,6 @@
 # "Raat ke 2 baje, 10 log: Price?" Reel (24 s)
 
-For @tryonlink.com_, posted with the AI label on.
+Live on @tryonlink.com_ since 23 Dec 2026, AI label on: https://www.instagram.com/reel/DhSlQxVsUgg/
 
 | Element | Source |
 |---|---|
