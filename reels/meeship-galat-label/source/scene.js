@@ -167,11 +167,11 @@ function overlay(t){
  if(t>=gal&&t<c2){const d=t-gal;G.save();G.translate(W/2,820);G.rotate(-.09);G.translate(-W/2,-820);rich('*GALAT!*',820,218,(1+1.6*Math.exp(-d*20))*(1+.10*d));G.restore()}
  if(t>=c2+.06&&t<big)rich('*2* RETURN!',360,160,t<s2?pop(t,c2+.06,.12):1+.3*Math.exp(-(t-s2)*11));
  if(t>=big&&t<c3){const d=t-big;rich('*₹350*',420,360,1+1.4*Math.exp(-d*16)+.05*d);if(d>.42)rich('*GAYE!*',1400,130,pop(t,big+.42))}
- if(t>=tg[0]&&t<c3)note('kareeb ₹175 har return · apna panel check karo',1560,pr(t,tg[0],tg[0]+.1));
+ if(t>=tg[0]&&t<c3)note('kareeb ₹175 har return · apna panel check karo',955,pr(t,tg[0],tg[0]+.1));
  if(t>=at('w1',.1)&&t<gal||t>=s2+.1&&t<big){const k=pop(t,at('w1',.1),.16);G.save();G.translate(W/2,222);G.scale(k,k);G.font='900 50px Poppins';G.textAlign='center';G.textBaseline='middle';G.fillStyle='#ffd91a';G.strokeStyle='#0b0b0d';G.lineWidth=8;G.beginPath();G.roundRect(-370,-42,740,84,42);G.stroke();G.fill();G.fillStyle='#0b0b0d';G.fillText('Aage FREE tool dikhaunga',0,4);G.restore()}
  if(t>=s2+.12&&t<big+.40)rich('*DONO* ko *GALAT* saaman!',1400,72,pop(t,s2+.12,.12));
  for(const c of C)if(t>=c.s&&t<c.e){const n=c.txt.replace(/\*/g,'').length;rich(c.txt,(u=>u>=c9&&u<c10||u>=c4&&u<c5)((c.s+c.e)/2)?310:1400,n<13?128:n<15?100:n<17?86:78,.78+.22*pop(t,c.s,.12),c.f)}
- if(t>=c12+.16&&t<c13){rich('*FREE* label tool',300,112,pop(t,c12+.16));bubble(t);note('bio mein bhi link hai',1560,pr(t,c12+.6,c12+.8))}
+ if(t>=c12+.16&&t<c13){rich('*FREE* label tool',300,112,pop(t,c12+.16));bubble(t);note('bio mein bhi link hai',392,pr(t,c12+.6,c12+.8))}
  const fl=(s,d,a,c='255,255,255')=>{if(t>=s&&t<s+d){G.fillStyle=`rgba(${c},${a*(1-(t-s)/d)})`;G.fillRect(0,0,W,H)}};fl(s1,.1,.35);fl(gal,.14,.8);fl(s2,.1,.45);fl(big,.14,.8);fl(cut,.12,.5);
 }
 function clip(a,i,z,cy=.45){G.save();G.translate(W/2,H*cy);G.scale(z,z);G.drawImage(a[cl(Math.round(i),0,a.length-1)],-W/2,-H*cy,W,H);G.restore()}
