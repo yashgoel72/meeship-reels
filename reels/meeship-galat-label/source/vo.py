@@ -3,16 +3,16 @@ import sys,json,html,requests,numpy as np,wave,io,concurrent.futures as cf
 sys.path.insert(0,'/home/user/meeship-reels/reels/meeship-92-sasta/source')
 from tts import KEY
 H={"Ocp-Apim-Subscription-Key":KEY};SR=48000
-V={'n':'en-IN-Arjun:DragonHDV3Neural','m':'en-IN-Arjun:DragonHDV3Neural','w':'hi-IN-Diya:DragonLatestNeural'}
+V={'a':'en-IN-Arjun:DragonHDV3Neural','n':'en-IN-Arjun:DragonHDV3Neural','m':'en-IN-Arjun:DragonHDV3Neural','w':'hi-IN-Diya:DragonLatestNeural'}
 L=[('m1','दो पार्सल के लेबल बदल गए! कितना नुकसान?'),
 ('w1','बस, एक रिटर्न?'),
 ('m2','गलत!'),('n2','दो रिटर्न! करीब साढ़े तीन सौ रुपये गए।'),
 ('w2','क्या?! एक गलती से?'),
 ('m3','हाँ! दोनों ग्राहकों को, गलत सामान मिला।'),
-('w3','पर लेबल बदले कैसे?'),
+('w3','पर लेबल बदले कैसे?'),('a1','ये फ्री टूल बचाएगा! एंड तक देखो, लिंक दूँगा।'),
 ('m4','क्योंकि लेबल मिक्स आते हैं। कुर्ती, साड़ी, फिर कुर्ती।'),
 ('w4','तो मैं क्या करूँ?'),
-('m5','फ्री लेबल टूल में, Sort by SKU दबाओ!'),
+('m5','फ्री लेबल टूल में, सॉर्ट बाय एस के यू दबाओ।'),
 ('m6','अब सारी कुर्ती एक साथ, सारी साड़ी एक साथ!'),
 ('w5','वाह! और लेबल काटना?'),
 ('m7','वो भी टूल करेगा!'),
