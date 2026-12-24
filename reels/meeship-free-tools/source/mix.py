@@ -14,7 +14,7 @@ def ff(x,af):
     y=np.frombuffer(r,np.float32).reshape(-1,2).astype(float);return np.pad(y,((0,max(0,N-len(y))),(0,0)))[:N]
 v=ff(v,'highpass=f=95:p=2,equalizer=f=260:t=q:w=0.9:g=-2,equalizer=f=1700:t=q:w=0.9:g=1.5,equalizer=f=3400:t=q:w=0.8:g=5,acompressor=threshold=0.09:ratio=3:attack=6:release=90:makeup=1.6')
 B=60/130;big=M['t55'];ss=.216+B*84-big # from the full part of the track
-m=rd('../lab/mus/403.mp3',ss)[:N].copy();m*=T*10**(MUS/20)/np.sqrt((m**2).mean())
+m=rd('mus/403.mp3',ss)[:N].copy();m*=T*10**(MUS/20)/np.sqrt((m**2).mean())
 def duck(m,v): # the music dips under the voice and swells back in the gaps
     r=subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/m.f32','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/v.f32','-filter_complex','[0:a][1:a]sidechaincompress=threshold=0.05:ratio=3:attack=15:release=200','-f','f32le','-'],capture_output=True,check=True).stdout
     y=np.frombuffer(r,np.float32).reshape(-1,2).astype(float);return np.pad(y,((0,max(0,N-len(y))),(0,0)))[:N]
