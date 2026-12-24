@@ -1,20 +1,20 @@
-# "4 tools har Meesho seller ke liye. Kharcha kitna?" Reel (free tools roundup, 2026-12-24)
+# "4 free tools, chautha miss mat karna" Reel (free tools roundup, v2, 2026-12-24)
 
-25s, 1080x1920, 30fps. Two-person Hinglish dialogue: guess (Rs 1000 a month), reveal (zero), four tools with the best one last, then "save kar lo, dost ko bhejo".
+19.6s, 1080x1920, 30fps. Opens on the four tools, first tool at 1.9 s, best one last (two-person Hinglish dialogue), then "save kar lo, dost ko bhejo". v1 opened with a guess about the cost; Yash asked for a faster start.
 
 - Label crop, profit calculator and photo resizer are free with no login. The low shipping photo tool is free for one product with a free account, then paid; the video and caption say so.
 - Checked on the live site on 24 Dec 2026: a 40-label sample PDF gave 10 A4 pages; 20 photos were resized in one go. Calculator example: price 250, cost 150, packing 8, 5% GST, 20% returns at 175 = Rs 34 per delivered order.
 - Rs 147 to Rs 55 is one real Meesho panel result; the video and caption say that it differs per product.
 - Tool screens are the real pages; the phone frame, desk and cards are 3D. Labels are samples.
-- Cover: `thumb_offset_ms` 2550.
+- Cover: `thumb_offset_ms` 500.
 - The post caption must keep the exact words "4 free tools": the LINK auto-DM uses them to send /tools.
 - Voices are AI (Azure en-IN-Arjun:DragonHDV3Neural and hi-IN-Diya:DragonLatestNeural), so publish with the AI label on.
 
 ## Rebuild (from `source/`)
-1. `npm i three@0.188.0 playwright`. `vo.py` imports `KEY` from `reels/meeship-92-sasta/source/tts.py` and needs AZURE_OPENAI_API_KEY; the takes used are in `vo/`.
+1. `npm i three@0.188.0 playwright`. `vo.py` imports `KEY` from `reels/meeship-92-sasta/source/tts.py` and needs AZURE_OPENAI_API_KEY; the takes used are in `vo/` (`m1_9` is take 1 of line `h4`).
 2. `scene.js` is the built file. `build.py` makes it from `mid.js` and the RTO Reel's `scene.js` (not in this repo), so edit `scene.js` directly.
-3. Third-party files, not committed: `font/` (Poppins, Kalam: SIL OFL 1.1), `tex/` (PolyHaven wood and HDRI, CC0; tool screenshots from `cap.js`; product photos), `sfx/<id>.mp3` and `mus/403.mp3` (Mixkit free licences, ids in `mix.py`), `foot/` JPEG frames of Mixkit free clips: `woman` 43831, `wow` 43832, `paper` 39856, `type` 39774.
-4. `python3 plan.py`, `node render.js meta > meta.json`, `python3 mix.py`, `node render.js v 0 749`, `bash enc.sh`.
+3. Third-party files, not committed: `font/` (Poppins, Kalam: SIL OFL 1.1), `tex/` (PolyHaven wood and HDRI, CC0; tool screenshots from `cap.js`; product photos), `sfx/<id>.mp3` and `mus/403.mp3` (Mixkit free licences, ids in `mix.py`), `foot/` JPEG frames of Mixkit free clips: `wow` 43832, `cour` 31267, `type` 39774.
+4. `python3 plan.py`, `node render.js meta > meta.json`, `python3 mix.py`, `node render.js v 0 587`, `bash enc.sh`.
 
 ## Caption
 
