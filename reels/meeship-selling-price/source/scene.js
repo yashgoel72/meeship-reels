@@ -45,7 +45,7 @@ const abox=[...Array(10)].map((_,i)=>({m:bcoin(A0),x:(i%5-2)*.76,z:1.12+Math.flo
 /* ---------- station B: before and after notes ---------- */
 const BX=10,B0=new THREE.Group();B0.position.x=BX;sc.add(B0);
 const noteC=(h,p,s,bg,fg)=>{const[c,g]=mk(1300,800);g.fillStyle=bg;g.fillRect(0,0,1300,800);for(let k=0;k<2500;k++){g.fillStyle=`rgba(120,95,50,${R()*.05})`;g.fillRect(R()*1300,R()*800,R()*4,R()*3)}g.textAlign='center';g.fillStyle='#1a1a1e';g.font='900 100px Poppins';g.fillText(h,650,150);g.fillStyle=fg;g.font='900 380px Poppins';g.fillText(p,650,530);g.fillStyle='#1a1a1e';g.font='700 92px Poppins';g.fillText(s,650,710);return c};
-const nA=paper(noteC('SOCHA THA','₹100','₹250 − ₹150','#fbf7ea','#0b8f4d'),3.4,2.09),nB=paper(noteC('ASAL MEIN','₹34','har order par','#ffe94d','#c5101a'),3.4,2.09);B0.add(nA,nB);
+const nA=paper(noteC('SOCHA THA','₹100','₹250 − ₹150','#fbf7ea','#0b8f4d'),3.4,2.09),nB=paper(noteC('ASAL MEIN','₹34','har delivered order par','#ffe94d','#c5101a'),3.4,2.09);B0.add(nA,nB);
 const coinT=(()=>{const[c,g]=mk(256,256);g.fillStyle='#e7b93c';g.fillRect(0,0,256,256);g.strokeStyle='#9a6d12';g.lineWidth=10;g.beginPath();g.arc(128,128,110,0,7);g.stroke();g.fillStyle='#7a520a';g.font='900 150px Poppins';g.textAlign='center';g.textBaseline='middle';g.fillText('₹',128,138);return ctex(c)})();
 const cM=new THREE.MeshStandardMaterial({color:0xe9b741,metalness:1,roughness:.3}),cF=new THREE.MeshStandardMaterial({map:coinT,metalness:.75,roughness:.34});
 const coinG=new THREE.CylinderGeometry(.26,.26,.06,40);const coins=[...Array(26)].map(()=>{const m=new THREE.Mesh(coinG,[cM,cF,cF]);m.castShadow=true;B0.add(m);return m});
@@ -65,7 +65,7 @@ const[sc2,sg2]=mk(780,SH),st=ctex(sc2);let skey='';
 function screen(k,tp,hl=0){const key=[k,tp?.toFixed(2),hl.toFixed(2)].join();if(key===skey)return;skey=key;const g=sg2;g.save();g.clearRect(0,0,780,SH);g.beginPath();g.roundRect(0,0,780,SH,66);g.clip();g.fillStyle='#fff';g.fillRect(0,0,780,SH);
  g.drawImage(T01[k],0,105,780,1323);g.fillStyle='#111';g.font='700 28px Poppins';g.fillText('9:41',50,62);g.fillStyle='#000';g.beginPath();g.roundRect(300,22,180,40,20);g.fill();
  if(tp!=null&&tp<1){g.fillStyle=`rgba(230,20,50,${.6*(1-tp)})`;g.beginPath();g.arc(390,452,46+70*out(tp),0,7);g.fill()}
- if(hl>0){g.strokeStyle=k?'#0b9a55':'#e01020';g.lineWidth=12;g.beginPath();const w=(1-hl)*60;g.roundRect((k?474:504)-w,1310-w,(k?132:124)+w*2,104+w*2,30);g.stroke()}
+ if(hl>0){g.strokeStyle=k?'#0b9a55':'#e01020';g.lineWidth=12;g.beginPath();const w=(1-hl)*60;g.roundRect((k?474:504)-w,1310-w,(k?156:124)+w*2,104+w*2,30);g.stroke()}
  g.restore();st.needsUpdate=true}
 const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.22,2.22*SH/780),new THREE.MeshBasicMaterial({map:st,transparent:true,toneMapped:false}));scr.position.z=.103;ph.add(scr);
 const deco=new THREE.Group();deco.position.x=FX;for(let i=0;i<10;i++){const m=box(deco);m.position.set((i%2?1.75:-1.75)+(hash(i+60)-.5)*.3,BH/2,(i-4.5)*.75);m.rotation.y=(hash(i+50)-.5)*1.2}sc.add(deco);
@@ -136,7 +136,7 @@ function rich(txt,y,size,sc,f){if(sc<=0)return;G.save();G.translate(W/2,y);G.sca
  lines.forEach((l,j)=>{const tw=l.reduce((a,q)=>a+q[2]+sp,-sp);let px=-tw/2,py=(j-(lines.length-1)/2)*size*1.14;for(const q of l){G.lineWidth=size*.24;G.strokeStyle='#0b0b0d';G.shadowColor='rgba(0,0,0,.5)';G.shadowBlur=18;G.shadowOffsetY=6;G.strokeText(q[0],px,py);G.shadowColor='transparent';G.fillStyle=q[1]?'#ffd91a':f?'#ffd3e4':'#fff';G.fillText(q[0],px,py);px+=q[2]+sp}});G.restore()}
 const note=(s,y,a=1)=>{G.save();G.globalAlpha=a;G.font='700 38px Poppins';G.textAlign='center';const w=G.measureText(s).width+56;G.fillStyle='rgba(10,10,12,.80)';G.beginPath();G.roundRect(W/2-w/2,y-46,w,66,33);G.fill();G.fillStyle='#fff';G.fillText(s,W/2,y);G.restore()};
 const pop=(t,s,d=.16)=>back(pr(t,s,s+d));
-const hookK=t=>{rich('*₹150* KA MAAL',275,100,1);rich('*₹250* MEIN BECHA',390,92,t>sw&&t<sw+.6?1+.14*Math.exp(-(t-sw)*9):1);const k=at('m1',1.96);rich('kitna *BACHA?*',1430,112,t>k?1+.10*cl((t-k)*9)+.16*Math.exp(-(t-k)*10):1)};
+const hookK=t=>{rich('*₹150* KA MAAL',312,100,1);rich('*₹250* MEIN BECHA',427,92,t>sw&&t<sw+.6?1+.14*Math.exp(-(t-sw)*9):1);const k=at('m1',1.96);rich('kitna *BACHA?*',1430,112,t>k?1+.10*cl((t-k)*9)+.16*Math.exp(-(t-k)*10):1)};
 function bubble(t){const k=pop(t,c12+.25,.2);G.save();G.translate(W/2,1180);G.scale(k,k);G.shadowColor='rgba(0,0,0,.45)';G.shadowBlur=40;G.fillStyle='#fff';G.beginPath();G.roundRect(-410,-85,820,170,85);G.fill();G.shadowColor='transparent';G.textBaseline='middle';const n=Math.round(cl((t-ty)/.26)*4);G.font=n?'900 92px Poppins':'700 54px Poppins';G.fillStyle=n?'#1E3A8A':'#9aa3b2';G.fillText(n?'LINK'.slice(0,n):'Comment likho…',-350,8);G.font='800 56px Poppins';G.fillStyle='#0A84FF';G.fillText('Post',240,6);G.restore()}
 function overlay(t){
  G.globalAlpha=1;
@@ -147,6 +147,8 @@ function overlay(t){
  if(t>=big&&t<c3)rich('SIRF *₹34!*',300,120,1+.3*Math.exp(-(t-big)*11));
  if(t>=at('w1',.1)&&t<gal){const k=pop(t,at('w1',.1),.16);G.save();G.translate(W/2,262);G.scale(k,k);G.font='900 50px Poppins';G.textAlign='center';G.textBaseline='middle';G.fillStyle='#ffd91a';G.strokeStyle='#0b0b0d';G.lineWidth=8;G.beginPath();G.roundRect(-370,-42,740,84,42);G.stroke();G.fill();G.fillStyle='#0b0b0d';G.fillText('Aage FREE tool dikhaunga',0,4);G.restore()}
  const ttl=(a,b,x)=>{if(t>=a&&t<b)rich(x,330,118,1+.9*Math.exp(-(t-a)*15))};ttl(mG,mP,'GST *₹12*');ttl(mP,mR,'PACKING *₹10*');ttl(mR,c9,'RETURN *₹44*');
+ if(t>=big+.12&&t<c3)note('har delivered order par',412,pr(t,big+.12,big+.2));
+ if(t>=mG&&t<mR)note('daam mein 5% GST · shipping customer deta hai',1385,pr(t,mG,mG+.1));
  if(t>=mR&&t<c9){const a=pr(t,mR,mR+.1);note('10 order mein 2 return, ₹175 har return',1385,a);note('sellers ke mutabik · apna panel dekho',1462,a)}
  if(t>=c9+.2&&t<b28)rich('*₹100* BACHANA HAI',330,84,pop(t,c9+.2));
  if(t>=b28&&t<c10){const d=t-b28;rich('*₹319!*',335,230,1+1.4*Math.exp(-d*16)+.03*d)}
