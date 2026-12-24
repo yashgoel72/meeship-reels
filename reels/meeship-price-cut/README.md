@@ -10,7 +10,7 @@
 
 ## Rebuild (from `source/`)
 1. `npm i three@0.188.0 playwright`. `vo.py` imports `KEY` from `reels/meeship-92-sasta/source/tts.py`: change its path if the repo is elsewhere. It needs AZURE_OPENAI_API_KEY; the takes used are already in `vo/` (takes ending in `_9` are sped-up copies: a1 1.08x, m3 1.05x, w5 1.1x).
-2. Third-party files, not committed: `font/` (Poppins, Kalam and an `f.css`), `tex/` (PolyHaven wood and HDRI, CC0, and two calculator screenshots `c0.png`, `c1.png`), `sfx/<id>.mp3` and `mus/403.mp3` (Mixkit ids in `mix.py`; `mix.py` reads the track from `../lab/mus/`), `foot/woman` (Mixkit 25575, Free License) as JPEG frames.
+2. Third-party files, not committed: `font/` (Poppins, Kalam and an `f.css`), `tex/` (PolyHaven wood and HDRI, CC0, and two calculator screenshots `c0.png`, `c1.png`), `sfx/<id>.mp3` and `mus/403.mp3` (Mixkit ids in `mix.py`; music under the Mixkit Stock Music Free License, effects under the Mixkit Sound Effects Free License; `mix.py` reads the track from `../lab/mus/`), `foot/woman` (Mixkit 25575, Free License) as JPEG frames.
 3. `python3 plan.py` (timing), `node render.js meta > meta.json`, `python3 mix.py`.
 4. `node render.js s 0 6` for stills in `out/`, `node render.js v 0 750` for all frames (split the range to run in parallel), then `bash enc.sh`.
 
