@@ -4,7 +4,7 @@ sys.path.insert(0,'/home/user/meeship-reels/reels/meeship-92-sasta/source')
 from tts import KEY
 H={"Ocp-Apim-Subscription-Key":KEY};SR=48000
 V={'a':'en-IN-Arjun:DragonHDV3Neural','d':'en-IN-Arjun:DragonHDV3Neural','a':'en-IN-Arjun:DragonHDV3Neural','b':'en-IN-Arjun:DragonHDV3Neural','c':'en-IN-Arjun:DragonHDV3Neural','n':'en-IN-Arjun:DragonHDV3Neural','m':'en-IN-Arjun:DragonHDV3Neural','w':'hi-IN-Diya:DragonLatestNeural'}
-L=[('w11','कुर्ती भेजी थी, वापस ईंट आई!'),('m11','पैसा वापस मिल सकता है! बस, तीन काम करो।'),('m12','एक। खोलने से पहले, वीडियो चालू करो!'),('a11','दो। पैनल में सपोर्ट खोलो, रॉन्ग प्रोडक्ट चुनो।'),('a12','तीन। वीडियो और फोटो डालो, सात दिन के अंदर!'),('m15','तो खर्चा आपका! लेबल बदला, तो पार्सल बदला।'),('m16','इस फ्री टूल में, सॉर्ट बाय एस के यू दबाओ!'),('m17','सारी कुर्ती साथ, सारी साड़ी साथ। गलती कम!')]
+L=[('w11','कुर्ती भेजी थी, वापस ईंट आई!'),('m11','पैसा वापस मिल सकता है! बस, तीन काम करो।'),('m12','एक। खोलने से पहले, वीडियो चालू करो!'),('m4','लेबल दिखाओ, फिर खोलो। बिना कट!'),('a11','दो। पैनल में सपोर्ट खोलो, रॉन्ग प्रोडक्ट चुनो।'),('a12','तीन। वीडियो और फोटो डालो, सात दिन के अंदर!'),('w4','और गलती मेरी हो तो?'),('m15','तो खर्चा आपका! लेबल बदला, तो पार्सल बदला।'),('m16','इस फ्री टूल में, सॉर्ट बाय एस के यू दबाओ!'),('m17','सारी कुर्ती साथ, सारी साड़ी साथ। गलती कम!'),('m8','लिंक चाहिए? कमेंट में लिखो, लिंक।')]
 def go(a):
     n,t,k=a;rate=('+16%' if k<3 else '+12%') if n[0]!='w' else '+10%'
     s=f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="hi-IN"><voice name="{V[n[0]]}"><prosody rate="{rate}">{html.escape(t)}</prosody></voice></speak>'
