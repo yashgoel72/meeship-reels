@@ -1,6 +1,6 @@
 # "Inmein se mujh par kya achha lagega?" TryOnLink launch Reel (18.6 s)
 
-For @tryonlink.com_ with @mee.ship invited as collaborator, AI label on. Live link: added after posting.
+Live on @tryonlink.com_ since 28 Dec 2026, AI label on (confirmed through the API), @mee.ship invited as collaborator: https://www.instagram.com/reel/DhfLWFbOwI0/
 
 | Element | Source |
 |---|---|
