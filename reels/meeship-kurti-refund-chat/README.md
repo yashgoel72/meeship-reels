@@ -7,5 +7,6 @@
 - The reference ends on a clip of a politician. That footage is not used here; from 23.7s ours stays in the chat.
 - The four photos are AI-made (Azure gpt-image-2, `source/im.py`) and the chat is made up. Publish with the AI label on; the caption says the chat is a joke.
 - Font: Inter (OFL). Emoji: Noto Color Emoji (OFL).
-- Build: `node render.js v 0 1` in `source/` writes 853 JPEG frames to `fr/`; join them with ffmpeg at 30fps and add the audio. `im.py` needs a kurti reference photo as `kurti.png`.
+- Build: needs Node with `playwright` and its Chromium, ffmpeg, and an installed Noto Color Emoji font. `node render.js v 0 1` in `source/` writes 853 JPEG frames to `fr/`; join them with ffmpeg at 30fps and add the audio.
+- Photos: the committed JPGs are ready to use. To remake them, `im.py` needs Python `requests`, `STUDIO_AZURE_ENDPOINT`, `STUDIO_AZURE_API_KEY`, `STUDIO_AZURE_DEPLOYMENT` and a kurti reference photo as `kurti.png`. It writes PNGs, which `index.html` doesn't load: convert each to a 1080x1620 JPG of the same name (we also added light noise).
 - Posted 28 Dec 2026: https://www.instagram.com/reel/DhfLXA4hKas/
