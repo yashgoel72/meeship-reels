@@ -1,6 +1,6 @@
 # "Suit pasand hai, phir bhi order nahi. Kyun?" TryOnLink research Reel (44.4 s)
 
-For @tryonlink.com_, AI label on.
+Live on @tryonlink.com_ since 31 Dec 2026, AI label on (confirmed through the API): https://www.instagram.com/reel/DhmtJp4hMoC/
 
 | Element | Source |
 |---|---|
