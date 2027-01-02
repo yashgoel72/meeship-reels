@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=font/f.css><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter,sans-serif;color:#fff}
+.a{position:absolute}img{display:block}#cap{left:60px;right:60px;text-align:center;font-weight:800;font-size:88px;line-height:1.14;letter-spacing:-2px;text-shadow:0 4px 26px #000c,0 2px 5px #000a;z-index:9}
+#cap b{color:#ffd83a;font-weight:800}.shade{inset:0;background:linear-gradient(#000b 0,#0007 24%,#0000 44%,#0000 76%,#0006)}
+.pill{background:#ffd83a;color:#15161a;font-weight:800;border-radius:26px;white-space:nowrap}
+</style><body><div id=s></div><div id=cap class=a></div><script>
+const X=1.08,T=x=>x/X,C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,d)=>C((t-a)/d),eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2,mix=(a,b,k)=>a+(b-a)*k,ob=x=>{const c=1.5;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
+const E=[0,3.74,5.92,10.7,13.78,16.82,20.14,23.86].map(T),END=T(26.56)+1.2;
+const im=(f,st)=>`<img class=a src="${f}" style="${st}">`;
+// image point (fx,fy) sits at screen (sx,sy), zoom z, plus a little hand shake
+function photo(f,w,t,fx,fy,sx,sy,z,extra='',blur=0){const jx=Math.sin(t*1.7)*5+Math.sin(t*3.1+1)*2.5,jy=Math.cos(t*1.3)*5+Math.sin(t*2.7)*2.5,r=Math.sin(t*.9)*.22;
+ return `<div class=a style="left:0;top:0;transform-origin:0 0;transform:translate(${sx+jx}px,${sy+jy}px) rotate(${r}deg) scale(${z}) translate(${-fx}px,${-fy}px);${blur?`filter:blur(${blur}px)`:''}">${im(f,`left:0;top:0;width:${w}px`)}${extra}</div>`}
+function tag(t,t0){if(t<t0)return'';const k=t-t0,an=-38*Math.exp(-3.2*k)*Math.cos(k*8.5);return im('tag.png',`left:540px;top:340px;transform-origin:48px 40px;transform:rotate(${an}deg) translateY(${mix(-120,0,eo(P(k,0,.18)))}px);opacity:${P(k,0,.07)};filter:drop-shadow(6px 9px 7px #0007)`)}
+function cap(h,t,t0,top=250){const e=document.getElementById('cap');e.innerHTML=h;e.style.top=top+'px';e.style.transform=`scale(${t0?mix(.9,1,ob(P(t,t0,.2))):1})`}
+window.seek=t=>{let h='';const i=E.filter(e=>t>=e).length-1,u=t-E[i],k=u/((E[i+1]||END)-E[i]);
+if(i==0){const n=C(Math.floor(t*30)+1,1,125);h=im(`foot/${String(n).padStart(3,'0')}.jpg`,`width:1080px;height:1920px;object-fit:cover;transform:scale(${1.02+.05*k})`);
+ if(t<T(1.28))cap('Online<br>bechte ho?',t,0);else cap(t<T(2.3)?'1 January se':'1 January se<br>ek rule <b>BADAL GAYA</b>',t,t<T(2.3)?T(1.28):T(2.68))}
+if(i==1){const q=eio(P(u,.05,.85)),hl=P(t,T(4.5),.7);const L=[[412,284,1667,320],[405,322,1667,357],[405,357,490,392],[405,413,1667,448],[405,448,1215,483]];let m='';L.forEach((r,j)=>{const g=C(hl*5-j);m+=`<div class=a style="left:${r[0]}px;top:${r[1]}px;width:${(r[2]-r[0])*g}px;height:${r[3]-r[1]}px;background:#ffe14d;mix-blend-mode:multiply"></div>`});
+ h=`<div class=a style="inset:0;background:#d8d3c8"></div>`+photo('gz-6.png',1820,t,mix(910,1040,q),mix(1100,390,q),540,mix(1100,1010,q),mix(.66,.8,q),m);cap('Discount dikhane ka<br><b>sarkari rule</b>',t,E[1]);
+ h+=`<div class="a pill" style="left:50%;transform:translateX(-50%);bottom:430px;font-size:38px;padding:16px 30px;background:#15161ae8;color:#fff">Gazette of India, rule 4(13)</div>`}
+if(i==2){const q=eio(P(t,T(7.1),1.1));h=photo('k1.png',1024,t,mix(512,536,q),mix(768,640,q),540,mix(960,1130,q),mix(1.32,2.9,q)+.04*k);cap(t<T(9.15)?'Aapne likha:<br>₹1,999 ka kurta':'Aapne likha:<br>ab sirf <b>₹499</b>',t,t<T(9.15)?E[2]:T(9.15))}
+if(i==3){const q=eio(P(u,0,.9));h=photo('k1.png',1024,t,mix(536,590,q),mix(640,690,q),540,1130,mix(2.94,2.35,q)+.03*k,tag(t,T(11.95)));cap(t<T(11.95)?'Par pichle mahine':'Par pichle mahine<br><b>₹450</b> mein becha tha',t,t<T(11.95)?E[3]:T(12.1))}
+if(i==4){h=(()=>{const q=eio(P(u,0,.5));return photo('k1.png',1024,t,600,700,540,mix(1130,860,q),mix(2.38,1.9,q)+.06*k,tag(t,-9))})();const c=ob(P(u,.25,.3));
+ h+=`<div class=a style="left:110px;right:110px;bottom:330px;background:#fff;color:#15161a;border-radius:34px;padding:30px 44px;box-shadow:0 20px 60px #0009;transform:scale(${c});font-weight:700;font-size:44px"><div style="display:flex;justify-content:space-between;align-items:center"><span>Sale ka daam</span><span style="font-size:66px;font-weight:800">₹499</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin:14px -22px 0;padding:10px 22px;border-radius:20px;background:${t>T(14.1)?'#fff0a8':'#fff'}"><span>30 din ka sabse kam</span><span style="font-size:66px;font-weight:800;color:#d8232a">₹450</span></div></div>`;cap('Ab <b>₹450 bhi</b><br>dikhana hoga',t,E[4])}
+if(i==5){h=photo('cust.png',1024,t,mix(560,520,eio(k)),mix(800,690,eio(k)),540,mix(1000,1100,eio(k)),mix(1.36,1.85,eio(k)));cap(t<T(18.75)?'Customer bolega:<br>“Yeh sale hai...':'“...ya daam<br><b>badha diya?”</b>',t,t<T(18.75)?E[5]:T(18.77))}
+if(i==6){const q=eio(P(t,T(21.1),1));h=photo('note.png',1024,t,mix(540,478,q),mix(800,930,q),540,mix(1010,1110,q),mix(1.32,2.15,q)+.05*k);cap(t<T(21.17)?'Sale se pehle':'Pichle 30 din ka<br><b>sabse kam daam</b><br>check karo',t,t<T(21.17)?E[6]:T(21.17))}
+if(i==7){h=photo('k1.png',1024,t,512,768,540,960,1.5,'',10)+`<div class=a style="inset:0;background:#0009"></div><div class=a style="left:190px;top:640px;width:700px;height:1010px;border-radius:44px;overflow:hidden;box-shadow:0 30px 90px #000c;transform:translateY(${mix(260,0,eo(P(u,0,.4)))}px)">${im('guide.png',`width:700px;top:${-60-330*eio(P(u,.5,1.9))}px`)}</div>`;
+ const c=T(25.28);cap(t<c?'Poori jaankari<br>chahiye?':'',t,E[7]);if(t>=c)h+=`<div class="a pill" style="left:50%;top:270px;font-size:92px;padding:34px 54px;transform:translateX(-50%) scale(${ob(P(t,c,.25))*(1+.02*Math.sin((t-c)*7))})">Comment: LINK</div>`}
+document.getElementById('s').innerHTML=h+(i==1?'<div class="a" style="inset:0;background:linear-gradient(#000c 0,#0009 24%,#0000 38%)"></div>':i==7?'':'<div class="a shade"></div>');}
+</script>
